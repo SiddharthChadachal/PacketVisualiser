@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+.packet-layer {
+  border: 2px solid #00bcd4;
+  border-radius: 8px;
+  margin: 10px 0;
+  padding: 15px;
+  background: rgba(0, 188, 212, 0.1);
+  transition: all 0.3s ease;
+}
+
+.packet-layer:hover {
+  background: rgba(0, 188, 212, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 188, 212, 0.3);
+}
+
+.network-node {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+}
+
+.network-node:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(0, 188, 212, 0.5);
+}
+
+.network-node.host {
+  background: linear-gradient(45deg, #4caf50, #8bc34a);
+  border-color: #4caf50;
+}
+
+.network-node.router {
+  background: linear-gradient(45deg, #ff9800, #ffc107);
+  border-color: #ff9800;
+}
+
+.network-node.server {
+  background: linear-gradient(45deg, #2196f3, #03a9f4);
+  border-color: #2196f3;
+}
+
+.packet-flow {
+  position: absolute;
+  height: 4px;
+  background: linear-gradient(90deg, #00bcd4, #ff4081);
+  border-radius: 2px;
+  animation: packetMove 2s ease-in-out infinite;
+}
+
+@keyframes packetMove {
+  0% { width: 0%; opacity: 1; }
+  50% { width: 100%; opacity: 0.8; }
+  100% { width: 0%; opacity: 0; }
+}
+
+.protocol-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: bold;
+  margin: 2px;
+}
+
+.protocol-tcp { background: #4caf50; color: white; }
+.protocol-udp { background: #ff9800; color: white; }
+.protocol-http { background: #2196f3; color: white; }
+.protocol-https { background: #4caf50; color: white; }
+.protocol-dns { background: #9c27b0; color: white; }
+.protocol-icmp { background: #f44336; color: white; }
+
+.hex-viewer {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.9em;
+  background: #000;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  overflow-x: auto;
+}
+
+.hex-line {
+  display: flex;
+  margin: 2px 0;
+}
+
+.hex-address {
+  color: #666;
+  margin-right: 15px;
+  min-width: 60px;
+}
+
+.hex-bytes {
+  color: #00bcd4;
+  margin-right: 15px;
+  min-width: 200px;
+}
+
+.hex-ascii {
+  color: #fff;
+}
+
+.control-panel {
+  background: rgba(26, 26, 26, 0.9);
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  backdrop-filter: blur(10px);
+}
+
+.simulation-controls {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: linear-gradient(45deg, #00bcd4, #0097a7);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(45deg, #0097a7, #00bcd4);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 188, 212, 0.4);
+}
+
+.btn-secondary {
+  background: linear-gradient(45deg, #ff4081, #c2185b);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(45deg, #c2185b, #ff4081);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 64, 129, 0.4);
+}
+
+.status-indicator {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-connected { background: #4caf50; }
+.status-disconnected { background: #f44336; }
+.status-sending { background: #ff9800; }
+.status-delivered { background: #4caf50; }
+.status-error { background: #f44336; }
+
+.packet-list {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.packet-item {
+  padding: 15px;
+  border-bottom: 1px solid #333;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.packet-item:hover {
+  background: rgba(0, 188, 212, 0.1);
+}
+
+.packet-item:last-child {
+  border-bottom: none;
+}
+
+.layer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 10px 0;
+}
+
+.layer-item {
+  padding: 8px 12px;
+  background: rgba(0, 188, 212, 0.1);
+  border-left: 4px solid #00bcd4;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.animation-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #333;
+}
